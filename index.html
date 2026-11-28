@@ -15,7 +15,11 @@
   <meta property="og:title" content="Glenn Stoner — Writer. Researcher. Quantum Cowboy." />
   <meta property="og:description" content="Independent researcher exploring quantum measurement, causal escape, time, and irreversibility." />
   <meta property="og:url" content="https://www.glennstoner.com/" />
-  <meta property="og:image" content="https://www.glennstoner.com/images/og-image.jpg" />
+  <meta property="og:image" content="https://www.glennstoner.com/images/glenn-layne-stoner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="690" />
+  <meta property="og:image:alt" content="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Identity links -->
@@ -24,36 +28,45 @@
   <link rel="me" href="https://medium.com/@thequantumcowboy" />
   <link rel="me" href="https://github.com/GlennLayneStoner" />
 
-  <!-- Schema.org Person -->
+  <!-- Schema.org ProfilePage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Glenn Stoner",
-    "alternateName": ["Glenn Layne Stoner", "The Quantum Cowboy"],
-    "url": "https://www.glennstoner.com",
-    "image": "https://www.glennstoner.com/images/glenn-stoner.jpg",
-    "jobTitle": "Writer, Researcher, Quantum Theorist",
-    "affiliation": {
-      "@type": "Organization",
-      "name": "Quantum Research Institute",
-      "url": "https://www.quantumresearchinstitute.com/"
-    },
-    "identifier": [{
-      "@type": "PropertyValue",
-      "propertyID": "ORCID",
-      "value": "0009-0006-7301-2223",
-      "url": "https://orcid.org/0009-0006-7301-2223"
-    }],
-    "sameAs": [
-      "https://www.instagram.com/glenn.stoner",
-      "https://zenodo.org/records/20684828",
-      "https://medium.com/@thequantumcowboy",
-      "https://www.quantumresearchinstitute.com/",
-      "https://orcid.org/0009-0006-7301-2223",
-      "https://github.com/GlennLayneStoner"
-    ],
-    "description": "Glenn Layne Stoner is an independent researcher and author of the Vegas Interpretation of quantum measurement and ΔQ: The Irreversible Universe."
+    "@type": "ProfilePage",
+    "url": "https://www.glennstoner.com/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Glenn Stoner",
+      "alternateName": [
+        "Glenn Layne Stoner",
+        "The Quantum Cowboy"
+      ],
+      "url": "https://www.glennstoner.com",
+      "image": "https://www.glennstoner.com/images/glenn-layne-stoner.jpg",
+      "jobTitle": "Writer, Researcher, Quantum Theorist",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Quantum Research Institute",
+        "url": "https://www.quantumresearchinstitute.com/"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0009-0006-7301-2223",
+          "url": "https://orcid.org/0009-0006-7301-2223"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/glenn.stoner",
+        "https://zenodo.org/records/20684828",
+        "https://medium.com/@thequantumcowboy",
+        "https://www.quantumresearchinstitute.com/",
+        "https://orcid.org/0009-0006-7301-2223",
+        "https://github.com/GlennLayneStoner"
+      ],
+      "description": "Glenn Layne Stoner is an independent researcher and author of the Vegas Interpretation of quantum measurement and ΔQ: The Irreversible Universe."
+    }
   }
   </script>
 
@@ -77,6 +90,17 @@
     }
     .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
     header { padding: 32px 0 12px; border-bottom: 1px solid #232328; margin-bottom: 28px; }
+    .profile-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      align-items: start;
+      gap: 24px;
+    }
+    .profile-portrait { display: block; width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 600px) {
+      .profile-header { grid-template-columns: 1fr; gap: 16px; }
+      .profile-portrait { width: 128px; }
+    }
     .kicker { color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
     h1 { font-size: 40px; font-weight: 800; margin: 6px 0 10px; line-height: 1.15; }
     .tag { font-size: 18px; color: var(--muted); }
@@ -98,10 +122,14 @@
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="kicker">Glenn Layne Stoner</div>
-      <h1>Writer. Researcher. Quantum Cowboy.</h1>
-      <div class="tag">By some accounts, a supervillain connecting information, irreversibility, and thermodynamics.</div>
+    <header class="profile-header">
+      <div>
+        <div class="kicker">Glenn Layne Stoner</div>
+        <h1>Writer. Researcher. Quantum Cowboy.</h1>
+        <div class="tag">By some accounts, a supervillain connecting information, irreversibility, and thermodynamics.</div>
+      </div>
+      <img class="profile-portrait" src="/images/glenn-layne-stoner.jpg" width="720" height="690"
+           alt="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
     </header>
 
     <section class="hero">
