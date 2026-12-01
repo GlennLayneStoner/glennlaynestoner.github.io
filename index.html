@@ -137,8 +137,87 @@
     <section class="hero">
       <p><strong>The Vegas Interpretation of Quantum Measurement</strong> proposes the <strong>Vegas cut</strong> as a measurement boundary defined by causal escape: an outcome-distinguishing physical consequence propagates beyond the degrees of freedom jointly accessible to reversal.</p>
       <p><a href="https://doi.org/10.5281/zenodo.24511400">Read the Vegas Interpretation preprint</a></p>
-      <p class="small">What happens in Vegas stays in Vegas, until a consequence escapes Vegas. <a href="#vegas-cut">Explore the Vegas cut.</a></p>
+      <p class="small">What happens in Vegas stays in Vegas, until a consequence escapes Vegas. <a href="#vegas-experiment">Try the Vegas Cut experiment.</a></p>
     </section>
+
+<section class="card" id="vegas-experiment" style="margin:24px 0" aria-labelledby="vc-title">
+<style>
+#vegas-experiment {text-align:center}
+#vegas-experiment button {font:inherit;color:var(--fg);background:#232328;border:1px solid #48484f;border-radius:8px;padding:8px 14px;cursor:pointer}
+#vegas-experiment button[aria-pressed="true"] {border-color:var(--accent);color:var(--accent)}
+#vegas-experiment button:focus-visible,#vegas-experiment input:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+#vc-diagram {display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize;margin:16px 0 0}
+#vc-range {width:100%;accent-color:var(--accent)}
+#vc-math {text-align:left;overflow-wrap:anywhere}
+#vc-status {min-height:3.2em}
+</style>
+<div class="kicker">An interactive thought experiment</div>
+<h2 id="vc-title" style="font-size:32px;margin:4px 0">The Vegas Cut</h2>
+<p><em>History begins at the Vegas Cut.</em></p>
+<p><strong style="color:var(--fg)">Don't just read about irreversibility. Try to reverse it.</strong></p>
+<p>Drag the green vertical line forward across the Vegas Cut, then drag it back.</p>
+<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+<button type="button" id="vc-bob" aria-pressed="true">Bob's Vegas</button>
+<button type="button" id="vc-wigner" aria-pressed="false">Wigner's Friend</button>
+</div>
+<svg id="vc-diagram" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-label="Evolution diagram with a fixed Vegas Cut and movable green cursor">
+<rect x="8" y="30" width="202" height="120" rx="8" fill="#25282b"/>
+<rect x="210" y="30" width="142" height="120" rx="8" fill="#33271c"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e8e8ea">
+<text id="vc-left" x="109" y="20" font-size="11">VEGAS</text><text id="vc-right" x="281" y="20" font-size="11">NOT VEGAS</text>
+<g id="vc-node0"><rect x="12" y="70" width="60" height="38" rx="6" fill="#34383d" stroke="#9c9ca3"/><text id="vc-label0" x="42" y="93" font-size="10">Bob</text></g><g id="vc-node1"><rect x="81" y="70" width="60" height="38" rx="6" fill="#34383d" stroke="#9c9ca3"/><text id="vc-label1" x="111" y="93" font-size="10">Cinnamon</text></g><g id="vc-node2"><rect x="150" y="70" width="60" height="38" rx="6" fill="#34383d" stroke="#9c9ca3"/><text id="vc-label2" x="180" y="93" font-size="10">Video</text></g><g id="vc-node3"><rect x="219" y="70" width="60" height="38" rx="6" fill="#49351e" stroke="#e8a34b"/><text id="vc-label3" x="249" y="93" font-size="10">TMZ</text></g><g id="vc-node4"><rect x="288" y="70" width="60" height="38" rx="6" fill="#49351e" stroke="#e8a34b"/><text id="vc-label4" x="318" y="93" font-size="10">Alice</text></g>
+<text id="vc-persist" x="281" y="137" font-size="10" fill="#f3b96d" visibility="hidden">Record persists</text>
+<text x="210" y="169" font-size="12" fill="#f3b96d" font-weight="bold">Vegas Cut</text>
+<text x="12" y="185" font-size="9" text-anchor="start">Initial state</text><text x="348" y="185" font-size="9" text-anchor="end">Evolution</text>
+</g>
+<line x1="210" x2="210" y1="30" y2="154" stroke="#f3b96d" stroke-width="2" stroke-dasharray="5 4"/>
+<g id="vc-cursor"><line x1="12" x2="12" y1="42" y2="150" stroke="#7ee787" stroke-width="2.5"/><circle cx="12" cy="42" r="6" fill="#7ee787"/></g>
+</svg>
+<label for="vc-range" class="small">Evolution cursor (also adjustable with arrow keys)</label>
+<input id="vc-range" type="range" min="0" max="100" value="0" step="1">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Evolution: <strong id="vc-percent">0%</strong></span><span>Escaped records: <strong id="vc-count">0</strong></span></div>
+<p id="vc-status" role="status" aria-live="polite"></p>
+<button type="button" id="vc-reset">Start a new experiment</button>
+<details id="vc-math" style="margin-top:18px"><summary style="cursor:pointer;color:var(--accent)">Show mathematics</summary>
+<p>Let L denote the laboratory and C an external record. An idealized correlated state is |Ψ⟩ = α|L₀⟩|C₀⟩ + β|L₁⟩|C₁⟩.</p>
+<p>For any unitary reversal U acting only on L, the reduced external state is unchanged:</p>
+<p class="mono" style="color:var(--fg)">Tr<sub>L</sub>[(U ⊗ I)ρ(U† ⊗ I)] = Tr<sub>L</sub>(ρ).</p>
+<p>Local reversal cannot erase the external record. This does not establish absolute global irreversibility or select a unique quantum outcome.</p></details>
+<p class="small">A conceptual demonstration of the Vegas Interpretation. The cursor represents evolution and attempted reversal of the originating system, not universal time. Record persistence is a rule of this model, not a proof of quantum resolution.</p>
+<p><a href="https://doi.org/10.5281/zenodo.24511400">Explore the physics</a> · <a href="https://medium.com/@thequantumcowboy/what-happens-in-vegas-ee6f2d8c1cfb">Read Bob's story</a></p>
+<noscript><p>Enable JavaScript to interact with the experiment.</p></noscript>
+<script>
+(function(){
+const el=id=>document.getElementById(id);
+const range=el('vc-range'), svg=el('vc-diagram');
+let mode='bob', escaped=false, highest=0, active=null;
+function render(){
+ const p=Number(range.value), x=12+p*3.36;
+ highest=Math.max(highest,p);
+ if(x>=210) escaped=true;
+ const labels=mode==='bob'?['Bob','Cinnamon','Video','TMZ','Alice']:['System','Friend','Record','Escape','External'];
+ el('vc-left').textContent=mode==='bob'?'VEGAS':'REVERSAL DOMAIN';
+ el('vc-right').textContent=mode==='bob'?'NOT VEGAS':'EXTERNAL DOMAIN';
+ labels.forEach((label,i)=>{el('vc-label'+i).textContent=label;el('vc-node'+i).setAttribute('opacity',p>=[0,20,40,59,85][i]||(escaped&&i===3)||(i===4&&highest>=85)?'1':'.22');});
+ el('vc-cursor').setAttribute('transform','translate('+(x-12)+' 0)');
+ el('vc-persist').setAttribute('visibility',escaped?'visible':'hidden');
+ el('vc-percent').textContent=p+'%';el('vc-count').textContent=escaped?'1':'0';
+ const message=escaped?(mode==='bob'?"It's too late, Bob. It's time to hire a lawyer. TMZ has the video.":"Reversal of the originating system cannot undo the escaped consequence."):(mode==='bob'?"No consequence has escaped Vegas.":"The modeled interaction remains jointly reversible.");
+ if(el('vc-status').textContent!==message)el('vc-status').textContent=message;
+ el('vc-bob').setAttribute('aria-pressed',String(mode==='bob'));el('vc-wigner').setAttribute('aria-pressed',String(mode==='wigner'));
+}
+function move(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return;const x=pt.matrixTransform(matrix.inverse()).x;range.value=Math.max(0,Math.min(100,Math.round((x-12)/3.36)));render();}
+svg.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0)return;active=e.pointerId;svg.setPointerCapture(active);move(e);});
+svg.addEventListener('pointermove',e=>{if(e.pointerId===active)move(e);});
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>svg.addEventListener(type,e=>{if(e.pointerId===active)active=null;}));
+range.addEventListener('input',render);
+el('vc-bob').addEventListener('click',()=>{mode='bob';render();});
+el('vc-wigner').addEventListener('click',()=>{mode='wigner';render();});
+el('vc-reset').addEventListener('click',()=>{range.value=0;escaped=false;highest=0;render();});
+render();
+})();
+</script>
+</section>
 
     <section class="grid" aria-label="Quick links">
       <div class="card">
