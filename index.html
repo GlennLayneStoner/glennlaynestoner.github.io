@@ -150,6 +150,18 @@
       .frontpage .story-hook { font-size:16px; }
       .frontpage .secondary-story p { font-size:15px; }
     }
+
+    /* Readable headline over the original Vegas photograph. */
+    .frontpage .lead-feature { position:relative; display:block; overflow:hidden; isolation:isolate; border-radius:10px; margin-bottom:20px; color:#fff; }
+    .frontpage .lead-feature::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.56) 26%, rgba(0,0,0,.13) 54%, transparent 71%); }
+    .frontpage .lead-feature h2 { position:absolute; z-index:2; left:4.8%; right:4.8%; bottom:9%; color:#fff; margin:0; font-size:clamp(21px,3.2vw,32px); font-weight:800; line-height:1.15; letter-spacing:-.022em; text-shadow:0 2px 7px rgba(0,0,0,.85); }
+    .frontpage .lead-feature:hover { text-decoration:none; }
+    .frontpage .lead-feature:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    @media (max-width:600px) {
+      .frontpage .lead-feature .lead-image { min-height:220px; object-fit:cover; object-position:center; }
+      .frontpage .lead-feature::before { background:linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.64) 36%, rgba(0,0,0,.12) 72%, transparent); }
+      .frontpage .lead-feature h2 { bottom:7%; left:5%; right:5%; font-size:clamp(18px,4.8vw,24px); }
+    }
   </style>
 </head>
 <body>
@@ -175,10 +187,10 @@
 
     <main class="frontpage" aria-label="Featured stories">
       <article class="lead-story">
-        <a href="/vegas-interpretation/" aria-label="Explore the Vegas Interpretation">
+        <a class="lead-feature" href="/vegas-interpretation/">
           <img class="lead-image" src="/images/vegas.webp" width="2048" height="885" alt="The illuminated Las Vegas skyline at night" fetchpriority="high" />
+          <h2>Cause and Consequence: The Vegas Interpretation of the Quantum Measurement Problem.</h2>
         </a>
-        <h2><a href="/vegas-interpretation/">Cause and Consequence: The Vegas Interpretation of the Quantum Measurement Problem</a></h2>
         <p class="story-hook">What happens in Vegas stays in Vegas. Everyone knows that.</p>
         <p>But what happens when it does not?</p>
         <p>That's the question we address in the Vegas Interpretation. What physically distinguishes a measurement from an ordinary quantum interaction? What happens when a consequence of that interaction escapes beyond the reach of reversal?</p>
