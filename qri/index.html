@@ -135,7 +135,15 @@
     .qri-page a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
     @media(max-width:600px) { .qri-intro { grid-template-columns:minmax(0,1fr) 88px; gap:14px; } .qri-intro h2 { font-size:28px; } .qri-intro p { font-size:16px; } .qri-intro .qri-motto { font-size:17px; } }
     @media(max-width:420px) { .qri-intro { grid-template-columns:1fr; } .qri-intro img { width:105px; grid-row:1; } }
-</style>
+
+    .profile-photo-block { width:100%; max-width:160px; }
+    .profile-contact { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:5px; }
+    .profile-contact a { display:inline-flex; align-items:center; justify-content:center; width:44px; height:40px; border-radius:6px; color:var(--muted); text-decoration:none; transition:color .18s ease; }
+    .profile-contact a:hover, .profile-contact a:focus-visible { color:var(--accent); }
+    .profile-contact a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .profile-contact svg { display:block; width:20px; height:20px; }
+    @media (max-width:600px) { .profile-photo-block { width:128px; } }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -145,8 +153,18 @@
         <h1>Writer. Researcher. Quantum Cowboy.</h1>
         <div class="tag">By some accounts, a supervillain connecting information, irreversibility, and thermodynamics.</div>
       </div>
-      <img class="profile-portrait" src="/images/glenn-layne-stoner.jpg" width="720" height="690"
-           alt="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
+      <div class="profile-photo-block">
+        <img class="profile-portrait" src="/images/glenn-layne-stoner.jpg" width="720" height="690"
+             alt="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
+        <div class="profile-contact" role="group" aria-label="Connect with Glenn Stoner">
+          <a href="https://www.facebook.com/glenn.stoner" aria-label="Connect with Glenn on Facebook" title="Connect on Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="mailto:hello@glennstoner.com" aria-label="Email Glenn Stoner" title="Email Glenn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.98 5.7a2 2 0 0 1-2.04 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
     </header>
 
     <nav class="frontpage-nav" aria-label="Main navigation">
