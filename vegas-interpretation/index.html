@@ -68,52 +68,145 @@
   </script>
   <style>
     :root {
-      color-scheme: dark;
       --bg: #0f0f10;
       --fg: #e8e8ea;
-      --muted: #aaaab2;
+      --muted: #9c9ca3;
       --accent: #7ee787;
       --card: #16161a;
-      --border: #323238;
     }
-    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
       background: var(--bg);
       color: var(--fg);
-      font: 1rem/1.65 system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .wrap { max-width: 54rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    header { padding: 1.75rem 0 1.5rem; border-bottom: 1px solid var(--border); }
-    h1, h2, h3 { line-height: 1.2; }
-    h1 { max-width: 22ch; margin: .5rem 0 1rem; font-size: clamp(2rem, 6vw, 3.25rem); }
-    h2 { margin: 0 0 1rem; font-size: 1.65rem; }
-    h3 { margin: .35rem 0 .7rem; font-size: 1.2rem; }
-    p { max-width: 72ch; margin: .75rem 0 0; }
-    .lead { font-size: 1.12rem; }
-    section { margin-top: 2.25rem; }
-    article { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.5rem); background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
-    .meta { color: var(--muted); font-size: .9rem; }
-    article > .meta:first-child { margin-top: 0; }
-    .links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
-    .links a { overflow-wrap: anywhere; }
-    .abstract { margin-top: 1rem; font-weight: 650; }
-    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-  </style>
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { padding: 32px 0 12px; border-bottom: 1px solid #232328; margin-bottom: 28px; }
+    .profile-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      align-items: start;
+      gap: 24px;
+    }
+    .profile-portrait { display: block; width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 600px) {
+      .profile-header { grid-template-columns: 1fr; gap: 16px; }
+      .profile-portrait { width: 128px; }
+    }
+    .kicker { color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-size: 40px; font-weight: 800; margin: 6px 0 10px; line-height: 1.15; }
+    .tag { font-size: 18px; color: var(--muted); }
+    .hero { margin: 36px 0 8px; }
+    .hero p { font-size: 20px; margin: 0 0 8px; }
+    .hero strong { color: var(--fg); }
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--card); border: 1px solid #222227; border-radius: 16px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 8px 0 0; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .small { font-size: 14px; color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #232328; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .pill { display: inline-block; padding: 2px 10px; border: 1px solid #2b2b31; border-radius: 999px; font-size: 12px; color: var(--muted); }
+
+    /* Editorial front page */
+    .frontpage-nav { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:0 0 18px; margin-bottom:24px; border-bottom:1px solid #232328; font-size:14px; font-weight:650; }
+    .frontpage-nav a { color:var(--fg); }
+    .frontpage-nav a:hover, .frontpage-nav a:focus-visible { color:var(--accent); }
+    .frontpage { margin:0 0 36px; }
+    .frontpage article { padding:24px 0; border-bottom:1px solid #2b2b31; }
+    .frontpage .lead-story { padding-top:0; }
+    .frontpage .lead-image { width:100%; height:auto; display:block; border-radius:10px; }
+    .frontpage h2 { font-size:clamp(23px,3.2vw,32px); line-height:1.24; margin:18px 0 12px; font-weight:750; letter-spacing:-.02em; }
+    .frontpage h2 a, .frontpage h3 a { color:var(--fg); }
+    .frontpage p { margin:10px 0; font-size:16px; }
+    .frontpage .story-hook { font-style:italic; font-size:18px; }
+    .frontpage .read-story { display:inline-block; margin-top:5px; font-weight:650; }
+    .frontpage .secondary-story { display:grid; grid-template-columns:160px minmax(0,1fr); align-items:start; gap:20px; }
+    .frontpage .story-thumb { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; }
+    .frontpage .cowboy-thumb { object-position:center 30%; }
+    .frontpage .qri-thumb { object-fit:contain; background:var(--card); }
+    .frontpage h3 { margin:4px 0 5px; font-size:clamp(19px,2.5vw,24px); line-height:1.3; }
+    .frontpage .story-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; }
+    .frontpage .research-links { display:flex; flex-wrap:wrap; gap:8px 20px; padding:19px 0 0; font-size:14px; }
+    @media (max-width:600px) {
+      .frontpage-nav { gap:8px 15px; font-size:13px; }
+      .frontpage .secondary-story { grid-template-columns:96px minmax(0,1fr); gap:14px; }
+      .frontpage .story-hook { font-size:16px; }
+      .frontpage .secondary-story p { font-size:15px; }
+    }
+
+    /* Readable headline over the original Vegas photograph. */
+    .frontpage .lead-feature { position:relative; display:block; overflow:hidden; isolation:isolate; border-radius:10px; margin-bottom:20px; color:#fff; }
+    .frontpage .lead-feature::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.56) 26%, rgba(0,0,0,.13) 54%, transparent 71%); }
+    .frontpage .lead-feature h2 { position:absolute; z-index:2; left:4.8%; right:4.8%; bottom:9%; color:#fff; margin:0; font-size:clamp(21px,3.2vw,32px); font-weight:800; line-height:1.15; letter-spacing:-.022em; text-shadow:0 2px 7px rgba(0,0,0,.85); }
+    .frontpage .lead-feature:hover { text-decoration:none; }
+    .frontpage .lead-feature:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    @media (max-width:600px) {
+      .frontpage .lead-feature .lead-image { min-height:220px; object-fit:cover; object-position:center; }
+      .frontpage .lead-feature::before { background:linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.64) 36%, rgba(0,0,0,.12) 72%, transparent); }
+      .frontpage .lead-feature h2 { bottom:7%; left:5%; right:5%; font-size:clamp(18px,4.8vw,24px); }
+    }
+  
+    :root { color-scheme:dark; --border:#323238; }
+    .research-content { line-height:1.65; }
+    .research-content section { margin-top:2.25rem; }
+    .research-content h2, .research-content h3 { line-height:1.2; }
+    .research-content h2 { margin:0 0 1rem; font-size:1.65rem; }
+    .research-content h3 { margin:.35rem 0 .7rem; font-size:1.2rem; }
+    .research-content p { max-width:72ch; margin:.75rem 0 0; overflow-wrap:anywhere; }
+    .research-content article { box-sizing:border-box; margin-top:1rem; padding:clamp(1rem,4vw,1.5rem); background:var(--card); border:1px solid var(--border); border-radius:1rem; }
+    .research-content a { text-decoration:underline; text-underline-offset:.2em; }
+    .research-content a:hover { text-decoration-thickness:2px; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .meta { color:#aaaab2; font-size:.9rem; }
+    .research-content article > .meta:first-child { margin-top:0; }
+    .research-content .links { display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; }
+    .research-content .links a { overflow-wrap:anywhere; }
+    .research-content .abstract { margin-top:1rem; font-weight:650; }
+    .frontpage { margin-bottom:0; }
+    .frontpage .lead-story { padding-bottom:24px; }
+</style>
 </head>
 <body>
   <div class="wrap">
-    <nav aria-label="Site navigation"><a href="/">← GlennStoner.com</a></nav>
-    <main>
-      <header>
-        <p class="meta">Glenn Layne Stoner · <a href="https://orcid.org/0009-0006-7301-2223">ORCID 0009-0006-7301-2223</a></p>
-        <h1>The Vegas Interpretation of the Quantum Measurement Problem</h1>
-        <p class="lead">When does a reversible quantum interaction become a completed measurement? The Vegas Interpretation proposes that the boundary is set by what happens to a physical consequence that distinguishes the possible outcomes.</p>
-      </header>
+    <header class="profile-header">
+      <div>
+        <div class="kicker">Glenn Layne Stoner</div>
+        <h1>Writer. Researcher. Quantum Cowboy.</h1>
+        <div class="tag">By some accounts, a supervillain connecting information, irreversibility, and thermodynamics.</div>
+      </div>
+      <img class="profile-portrait" src="/images/glenn-layne-stoner.jpg" width="720" height="690"
+           alt="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
+    </header>
 
+    <nav class="frontpage-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/vegas-interpretation/" aria-current="page">Vegas Interpretation</a>
+      <a href="/#chronicles">Chronicles</a>
+      <a href="/#qri">QRI &amp; QUARI</a>
+      <a href="/#research-links">Research &amp; publications</a>
+    </nav>
+
+    <main>
+      <div class="frontpage" aria-label="Vegas Interpretation introduction">
+      <article class="lead-story">
+        <div class="lead-feature">
+          <img class="lead-image" src="/images/vegas.webp" width="2048" height="885" alt="The illuminated Las Vegas skyline at night" fetchpriority="high" />
+          <h2>Cause and Consequence: The Vegas Interpretation of the Quantum Measurement Problem.</h2>
+        </div>
+        <p class="story-hook">What happens in Vegas stays in Vegas. Everyone knows that.</p>
+        <p>But what happens when it doesn't?</p>
+        <p>That's the question we address in the Vegas Interpretation. What physically distinguishes a measurement from an ordinary quantum interaction? What happens when a consequence of that interaction escapes beyond the reach of reversal?</p>
+      </article>
+      </div>
+      <div class="research-content">
       <section aria-labelledby="papers">
         <h2 id="papers">Research preprints</h2>
 
@@ -158,6 +251,7 @@
           <li><a href="/interpretations.html">Compare interpretations of quantum mechanics</a></li>
         </ul>
       </section>
+      </div>
     </main>
     <footer class="meta">Glenn Layne Stoner · <a href="mailto:hello@glennstoner.com">hello@glennstoner.com</a></footer>
   </div>
