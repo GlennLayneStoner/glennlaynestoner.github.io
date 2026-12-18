@@ -123,6 +123,33 @@
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #232328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
     .pill { display: inline-block; padding: 2px 10px; border: 1px solid #2b2b31; border-radius: 999px; font-size: 12px; color: var(--muted); }
+
+    /* Editorial front page */
+    .frontpage-nav { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:0 0 18px; margin-bottom:24px; border-bottom:1px solid #232328; font-size:14px; font-weight:650; }
+    .frontpage-nav a { color:var(--fg); }
+    .frontpage-nav a:hover, .frontpage-nav a:focus-visible { color:var(--accent); }
+    .frontpage { margin:0 0 36px; }
+    .frontpage article { padding:24px 0; border-bottom:1px solid #2b2b31; }
+    .frontpage .lead-story { padding-top:0; }
+    .frontpage .lead-image { width:100%; height:auto; display:block; border-radius:10px; }
+    .frontpage h2 { font-size:clamp(23px,3.2vw,32px); line-height:1.24; margin:18px 0 12px; font-weight:750; letter-spacing:-.02em; }
+    .frontpage h2 a, .frontpage h3 a { color:var(--fg); }
+    .frontpage p { margin:10px 0; font-size:16px; }
+    .frontpage .story-hook { font-style:italic; font-size:18px; }
+    .frontpage .read-story { display:inline-block; margin-top:5px; font-weight:650; }
+    .frontpage .secondary-story { display:grid; grid-template-columns:160px minmax(0,1fr); align-items:start; gap:20px; }
+    .frontpage .story-thumb { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; }
+    .frontpage .cowboy-thumb { object-position:center 30%; }
+    .frontpage .qri-thumb { object-fit:contain; background:var(--card); }
+    .frontpage h3 { margin:4px 0 5px; font-size:clamp(19px,2.5vw,24px); line-height:1.3; }
+    .frontpage .story-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; }
+    .frontpage .research-links { display:flex; flex-wrap:wrap; gap:8px 20px; padding:19px 0 0; font-size:14px; }
+    @media (max-width:600px) {
+      .frontpage-nav { gap:8px 15px; font-size:13px; }
+      .frontpage .secondary-story { grid-template-columns:96px minmax(0,1fr); gap:14px; }
+      .frontpage .story-hook { font-size:16px; }
+      .frontpage .secondary-story p { font-size:15px; }
+    }
   </style>
 </head>
 <body>
@@ -136,6 +163,61 @@
       <img class="profile-portrait" src="/images/glenn-layne-stoner.jpg" width="720" height="690"
            alt="Author portrait of Glenn Layne Stoner in a navy jacket and white shirt" />
     </header>
+
+    <!-- Editorial front page: existing homepage content continues below. -->
+    <nav class="frontpage-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/vegas-interpretation/">Vegas Interpretation</a>
+      <a href="#chronicles">Chronicles</a>
+      <a href="#qri">QRI &amp; QUARI</a>
+      <a href="#research-links">Research &amp; publications</a>
+    </nav>
+
+    <main class="frontpage" aria-label="Featured stories">
+      <article class="lead-story">
+        <a href="/vegas-interpretation/" aria-label="Explore the Vegas Interpretation">
+          <img class="lead-image" src="/images/vegas.webp" width="2048" height="885" alt="The illuminated Las Vegas skyline at night" fetchpriority="high" />
+        </a>
+        <h2><a href="/vegas-interpretation/">Cause and Consequence: The Vegas Interpretation of the Quantum Measurement Problem</a></h2>
+        <p class="story-hook">What happens in Vegas stays in Vegas. Everyone knows that.</p>
+        <p>But what happens when it does not?</p>
+        <p>That's the question we address in the Vegas Interpretation. What physically distinguishes a measurement from an ordinary quantum interaction? What happens when a consequence of that interaction escapes beyond the reach of reversal?</p>
+        <a class="read-story" href="/vegas-interpretation/">Read the full story &rarr;</a>
+      </article>
+
+      <article class="secondary-story" id="chronicles">
+        <a href="https://medium.com/@thequantumcowboy" aria-label="Explore the Quantum Cowboy Chronicles">
+          <img class="story-thumb cowboy-thumb" src="/images/quantum-cowboy.webp" width="303" height="400" alt="Glenn Stoner outdoors in a cowboy hat and leather jacket" loading="lazy" />
+        </a>
+        <div>
+          <div class="story-label">The Quantum Cowboy Chronicles</div>
+          <h3><a href="https://medium.com/@thequantumcowboy">Exploring the boundaries of what we know</a></h3>
+          <p>Personal reflections, thought experiments, and adventures at the foundations of quantum physics. Notes from the frontier, by the Quantum Cowboy.</p>
+          <a class="read-story" href="https://medium.com/@thequantumcowboy">Explore the chronicles &rarr;</a>
+        </div>
+      </article>
+
+      <article class="secondary-story" id="qri">
+        <a href="https://www.quantumresearchinstitute.org/" aria-label="Visit the Quantum Research Institute">
+          <img class="story-thumb qri-thumb" src="/images/quari.webp" width="512" height="512" alt="QUARI, the Quantum Research Institute AI initiative" loading="lazy" />
+        </a>
+        <div>
+          <h3><a href="https://www.quantumresearchinstitute.org/">The Quantum Research Institute</a></h3>
+          <p>Founded by Glenn Stoner, QRI is an experimental intellectual commons where independent thought meets scientific discipline. Meet QUARI, an AI-assisted resource for physics education and research.</p>
+          <p><em>Where curiosity meets coherence.</em></p>
+          <a class="read-story" href="https://www.quantumresearchinstitute.org/">Discover the initiative &rarr;</a>
+        </div>
+      </article>
+
+      <nav class="research-links" id="research-links" aria-label="Research and publication links">
+        <a href="https://doi.org/10.5281/zenodo.24511400">Zenodo</a>
+        <a href="https://orcid.org/0009-0006-7301-2223">ORCID</a>
+        <a href="https://medium.com/@thequantumcowboy">Medium</a>
+        <a href="/interpretations.html">Quantum interpretations</a>
+        <a href="/media/">Visual Library</a>
+      </nav>
+    </main>
+    <!-- Original homepage sections retained below for gradual migration. -->
 
     <section class="hero" id="about">
       <p><strong>The Vegas Interpretation of Quantum Measurement</strong> proposes the <strong>Vegas Cut</strong> as a measurement boundary defined by causal escape: an outcome-distinguishing physical consequence propagates beyond the degrees of freedom jointly accessible to reversal.</p>
