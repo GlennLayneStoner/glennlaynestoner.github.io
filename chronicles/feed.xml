@@ -7,6 +7,14 @@
 <language>en-us</language>
 <atom:link href="https://glennstoner.com/chronicles/feed.xml" rel="self" type="application/rss+xml"/>
 <!-- CHRONICLES ITEMS START -->
+<item>
+<title>What Happens in Vegas…</title>
+<link>https://glennstoner.com/chronicles/what-happens-in-vegas/</link>
+<guid isPermaLink="true">https://glennstoner.com/chronicles/what-happens-in-vegas/</guid>
+<pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+<category>Quantum Foundations</category>
+<description>Bob’s ill-advised weekend illustrates causal escape and the proposed boundary between quantum possibility and irreversible physical history.</description>
+</item>
 <!-- CHRONICLES ITEMS END -->
 </channel>
 </rss>
